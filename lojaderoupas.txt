@@ -1,0 +1,106 @@
+roupas = []
+
+while True:
+    print("\n===== SISTEMA DE LOJA DE ROUPAS =====")
+    print("1 - Cadastrar roupa")
+    print("2 - Pesquisar roupa")
+    print("3 - Excluir roupa")
+    print("4 - Atualizar roupa")
+    print("5 - Mostrar todas as roupas")
+    print("0 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        nome = input("Nome da peça de roupa: ")
+        codigo = input("Código da peça: ")
+
+        existe = False
+        for roupa in roupas:
+            if roupa["codigo"] == codigo:
+                existe = True
+
+        if existe:
+            print("Esse código já está cadastrado.")
+        else:
+            estoque = int(input("Quantidade em estoque: "))
+            preco = float(input("Preço da roupa: R$ "))
+
+            roupa = {
+                "nome": nome,
+                "codigo": codigo,
+                "estoque": estoque,
+                "preco": preco
+            }
+
+            roupas.append(roupa)
+            print("Roupa cadastrada com sucesso!")
+
+    elif opcao == "2":
+        codigo = input("Digite o código da roupa: ")
+        encontrado = False
+
+        for roupa in roupas:
+            if roupa["codigo"] == codigo:
+                print("\nNome:", roupa["nome"])
+                print("Código:", roupa["codigo"])
+                print("Estoque:", roupa["estoque"], "unidades")
+                print("Preço: R$", roupa["preco"])
+                encontrado = True
+
+        if encontrado == False:
+            print("Roupa não encontrada.")
+
+    elif opcao == "3":
+        codigo = input("Digite o código da roupa que deseja excluir: ")
+        encontrado = False
+
+        for roupa in roupas:
+            if roupa["codigo"] == codigo:
+                roupas.remove(roupa)
+                print("Roupa excluída com sucesso!")
+                encontrado = True
+                break
+
+        if encontrado == False:
+            print("Roupa não encontrada.")
+
+    elif opcao == "4":
+        codigo = input("Digite o código da roupa que deseja atualizar: ")
+        encontrado = False
+
+        for roupa in roupas:
+            if roupa["codigo"] == codigo:
+                novo_nome = input("Novo nome da roupa: ")
+                novo_estoque = int(input("Nova quantidade em estoque: "))
+                novo_preco = float(input("Novo preço da roupa: R$ "))
+
+                roupa["nome"] = novo_nome
+                roupa["estoque"] = novo_estoque
+                roupa["preco"] = novo_preco
+
+                print("Cadastro atualizado com sucesso!")
+                encontrado = True
+                break
+
+        if encontrado == False:
+            print("Roupa não encontrada.")
+
+    elif opcao == "5":
+        if len(roupas) == 0:
+            print("Nenhuma roupa cadastrada.")
+        else:
+            print("\n===== ROUPAS CADASTRADAS =====")
+
+            for roupa in roupas:
+                print("\nNome:", roupa["nome"])
+                print("Código:", roupa["codigo"])
+                print("Estoque:", roupa["estoque"], "unidades")
+                print("Preço: R$", roupa["preco"])
+
+    elif opcao == "0":
+        print("Programa encerrado.")
+        break
+
+    else:
+        print("Opção inválida. Tente novamente.")
